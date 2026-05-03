@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Sonic Gallery - Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error": "#ffb4ab",
+              "surface-container-lowest": "#0e0e0e",
+              "outline": "#869585",
+              "error-container": "#93000a",
+              "tertiary-fixed": "#ffdad9",
+              "on-surface-variant": "#bccbb9",
+              "on-primary-container": "#004118",
+              "surface-tint": "#53e076",
+              "surface-dim": "#131313",
+              "tertiary-fixed-dim": "#ffb3b3",
+              "primary-fixed": "#72fe8f",
+              "secondary-fixed": "#f0dbff",
+              "on-error": "#690005",
+              "on-tertiary-fixed-variant": "#881d28",
+              "surface-container-low": "#1c1b1b",
+              "secondary-fixed-dim": "#ddb7ff",
+              "on-primary-fixed": "#002108",
+              "outline-variant": "#3d4a3d",
+              "on-secondary": "#490080",
+              "on-secondary-container": "#d6a9ff",
+              "primary-container": "#1db954",
+              "on-primary-fixed-variant": "#005320",
+              "primary": "#53e076",
+              "secondary": "#ddb7ff",
+              "on-primary": "#003914",
+              "on-tertiary": "#680114",
+              "on-error-container": "#ffdad6",
+              "surface-container": "#201f1f",
+              "surface": "#131313",
+              "on-surface": "#e5e2e1",
+              "surface-container-highest": "#353534",
+              "tertiary-container": "#ff767b",
+              "inverse-primary": "#006e2d",
+              "on-secondary-fixed": "#2c0051",
+              "primary-fixed-dim": "#53e076",
+              "secondary-container": "#6f00be",
+              "on-tertiary-fixed": "#400009",
+              "inverse-surface": "#e5e2e1",
+              "on-background": "#e5e2e1",
+              "on-tertiary-container": "#730a1b",
+              "on-secondary-fixed-variant": "#6900b3",
+              "inverse-on-surface": "#313030",
+              "surface-bright": "#393939",
+              "background": "#131313",
+              "surface-variant": "#353534",
+              "surface-container-high": "#2a2a2a",
+              "tertiary": "#ffb3b3"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="User profile photo avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZH71kCAwi3SQJmFPgqzrjpwPXdr-Kc21o2p63RyhNQd5fJbr7N4KRuCzk-xmNpKJNyOdFBS47-W23MluB9w4KFB87lpMT94E2CUtm2PzRqkLdaXmAQLaIAJ2HzE6h5OLe6DRbQZb-qKONoL-V5xT2E_0yckbp_8zHgcmmgDzO8eSJ8QbQG-I6raYk7gvBjggMLHU_xLqVIyg6SvnfoEMrVElGpaATxQzyflG4zhjR2JCeCzQCYI5xSdwas_olSGlL7sIGWAJhvxE"/>
+</div>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tight text-neutral-100 text-lg">The Sonic Gallery</h1>
+</div>
+<button class="text-emerald-400 hover:text-emerald-300 transition-colors duration-300 active:scale-95 transition-transform duration-500">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="pt-20 pb-32 px-6">
+<!-- Editorial Header Section -->
+<section class="mb-8">
+<p class="font-['Space_Mono'] text-[10px] uppercase tracking-[0.2em] text-secondary mb-2">Curated Collection</p>
+<h2 class="font-headline text-4xl font-bold tracking-tighter text-on-surface mb-6">Library</h2>
+<!-- Category Tabs -->
+<div class="flex gap-2 overflow-x-auto pb-2 -mx-6 px-6 no-scrollbar">
+<button class="px-6 py-2 rounded-full bg-secondary text-on-secondary font-medium text-sm whitespace-nowrap">Playlists</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm whitespace-nowrap hover:bg-surface-container-highest transition-colors">Albums</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm whitespace-nowrap hover:bg-surface-container-highest transition-colors">Artists</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm whitespace-nowrap hover:bg-surface-container-highest transition-colors">Downloads</button>
+</div>
+</section>
+<!-- Liked Songs Featured Card -->
+<section class="mb-10">
+<div class="relative group aspect-[16/9] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-secondary-container to-surface-container-high p-6 flex flex-col justify-end">
+<div class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<h3 class="font-headline text-3xl font-bold text-white mb-1">Liked Songs</h3>
+<p class="font-['Space_Mono'] text-xs text-secondary-fixed opacity-80 uppercase tracking-widest">1,248 Tracks • Auto-updated</p>
+</div>
+<button class="absolute bottom-6 right-6 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container shadow-2xl flex items-center justify-center text-on-primary-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</section>
+<!-- Grid Layout for Playlists -->
+<section class="mb-8">
+<div class="flex justify-between items-end mb-6">
+<h3 class="font-headline text-xl font-bold tracking-tight">Your Collections</h3>
+<button class="flex items-center gap-2 text-secondary font-['Space_Mono'] text-[10px] uppercase tracking-wider font-bold group">
+<span class="material-symbols-outlined text-lg bg-secondary/10 p-1 rounded-lg group-hover:scale-110 transition-transform" data-icon="add">add</span>
+                    Create New
+                </button>
+</div>
+<div class="grid grid-cols-2 gap-x-4 gap-y-8">
+<!-- Collage Playlist 1 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container grid grid-cols-2 grid-rows-2 gap-0.5">
+<img class="w-full h-full object-cover" data-alt="Abstract vibrant music album art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO-K4ED6Fumm6HiPqk1ABgLx-DZl2i1ps7mluz5Z4XsIm66a60XqdvXYh90w4bDBb2jYxYH2sSpAdQ5oF35SEzmSfHhuvoQ2DC_kxli9F-u8Z9Lvjy2FSbvEunvXaN0kib0N1qvs05nZqx-ohedvGvpqGiZyp3f7eSiSgW6WcwRLgznd8HrgIpLN8LeBurIFQKjgMvBVJ2G48S-2jN9NeQi4lo8q10tdoVFCdTojNgn-VEwkMuXq6np4Dwn7ZvbBwWfIujoHena4E"/>
+<img class="w-full h-full object-cover" data-alt="Sunset landscape concert lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAahOTC_sWvX9V7inu1DVqGbxUYjTSb7yRS1guAt3EH_GIeArPhqe2WkXjHuJfUEAi_35CdO6QAEmJ-BD2RfAus2-y2RPKo2x9ZlRHlFip8VY6ZIrvsG49V_h2w9ypFF5_Uq5rvGalneO_Rfpb8zETaQ6oTS9JBxnVXX3EnAx2wE9NyeUyjQAjcJ31oBZK1nQMkI8YpFjFeX-IEamTNNOcmiujpHueX85FBqwvGfZLy0Q5Vgd67uXxVs_qrxB8H9Ps2dpGvFR-f50"/>
+<img class="w-full h-full object-cover" data-alt="DJ turntable neon lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL2lchypKBDLTTItpfdS5dTWKAwC8qtrooD03JHIPlbqLX15_LAsp_vsiwvuXAPI-0gypq6Ar9cNZv73Y-cCiPgWZnqzBmvVr8xPwYpsJyygG6lMSww11jFf7yOO-arGyjDHthacIZqX7OfL6jJXARRqdu5YMuFMhCCh9ofvNRMzoeQLzuQEAW52WBwjC3cuCDx32fGqYwJgYl5ykKZ6Bsm895cdIUMDib1eXf6P6Fuoj2VPWfUXIvKhE1hX8Pvp-yfDXg7f99nZk"/>
+<img class="w-full h-full object-cover" data-alt="Studio microphone close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4iiXAvba7oyv6oOzYq7QmnpzXOHJqly37QtK7nwQE718tM-Uf2f9jLcCacOclHE1L4uYcbRflY2jG6rEQ9s9PPgmWhInbOviBpJvKDmgtTs3ZWQDLDv2nfHPloXmMAa8J2I3mELORycDRut9arkxv78ENWzNWtpqbsYIb7YSdgtdcfV0CKHQ42HQ-NRMivbW0YivV3si4H01LyVKfqZAfJX5tu3SCtILBbWuzgMP1eR3H6u83U5x1-G_5ooSWPICKHdmRYeatg4I"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div>
+<h4 class="font-medium text-on-surface truncate">Late Night Sessions</h4>
+<p class="text-[10px] font-['Space_Mono'] text-on-surface-variant uppercase tracking-wider">Playlist • 42 Songs</p>
+</div>
+</div>
+<!-- Collage Playlist 2 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container grid grid-cols-2 grid-rows-2 gap-0.5">
+<img class="w-full h-full object-cover" data-alt="Techno minimal aesthetic cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjXfohvW9QoyIapXvAVoOm5aqIGHsxrPWtX8luNCtqnx0C_fq_d7xsZVYGyF4O35EbBzQCh8R3TbNtc3eRsW3H9peCkZGWINm68gDApCXaLBAA148kB_8zSyI08VyizOL_qDbFtE7mNmPCWQinOpWborsif0n3Dt4jg6o5E01id4PbhYCjunXF5WlXn7jBt1BnjJzbDwGgazOYTw7_FWBACSNeRJYREH2iYiiTXocZ8tuSw-f-84EeHX0NDIuRQO0rCW5Rva0N_rQ"/>
+<img class="w-full h-full object-cover" data-alt="Confetti at a music festival" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkdVYA6jLxRpk5hY3eJnrmG2J_M0o9_zpn5rBLJtnhnOgV8uPMLJS61LRUS9efhB11xWiRlD-iJ7xqztWuaryIvywjiefvP68anK1bwmLlgxFGFtB-cpW11NjtrZyGQk65t_NB-o84MK_vnwcSKaL6S2J38ceLA0vDcH86GPmMM8JLrzrCNaewRuYwfZoE3wRjALnEiSLPFevoWgbhCkUUSLqCmn7WMER-k93BCUEjX5W7NkP3O5sCghOVTnDaoEfyoU8iYFJpPE0"/>
+<img class="w-full h-full object-cover" data-alt="Abstract colorful light streaks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvO5cqNRuZtGmswUGLiDmINUXwB0A4TBuB2CbCa4VkL8pGbIBvjhxNXlomuPmNSK6j5A1ZFZgVUBd6puCTKGhbDOZc4j6FM0-0y-RCoq2epyhw4o_VuRO_QF-IGKSlLjhE-gh9kEbhr7Iii1C5viVOo0AtYA_8V3qoMCp35i6QK36sp6Rj_6SYZrqDGbaCnTtHOUwUaYRQkIa8wp2u59MKyF2GUcP9Cv0A7vSC9Q-E3Udbhffgp6IfStOr6wQKmq8WsIJXWJEjpAo"/>
+<img class="w-full h-full object-cover" data-alt="Electric guitar strings detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgcWEhQ8jEkpNNKYW8qmzZmkODnqED9vYLXlLBivzzXf8F0Vqzf50AdOKt5uJhQJeHwXWgDoFYU7DjIwuboGJfyv9MpykW2EsO2Tk8IGyLBRW0zh-o4uJ0n-0m26s9G8zGlkzW1wByickpyhV0Ya58i4OHqVQY6-1aMaB1sPBIm7-5dhlTxdphKDr3J2kGQE0lXUyBGySDaI46Eelv50a-sdOknMz0OfQAj3HvpcJr8Z-1Qgem_W9PnuDLxiQAMaP21uqeqV-BC20"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div>
+<h4 class="font-medium text-on-surface truncate">Focus Flow</h4>
+<p class="text-[10px] font-['Space_Mono'] text-on-surface-variant uppercase tracking-wider">Playlist • 128 Songs</p>
+</div>
+</div>
+<!-- Collage Playlist 3 -->
+<div class="flex flex-col gap-3 group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container grid grid-cols-2 grid-rows-2 gap-0.5">
+<img class="w-full h-full object-cover" data-alt="Cyberpunk city street neon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJz9nhpxH5GFSByHLGkDphkXthiSV7WJ29AZO1xj9eWcjlgCNXctQK_EPUtIEAj4jIcPs6-WFUztg1trjPIicTAChC8XYlVX9ouI1XFL602LoEwNafpHH0S9GptY-sW-x8U_obdcvXcoiOeDaOMv7Qr2T32bKGgCce7ISAVY3DPQ0d0tBrW38nIlUkkA4VlNWCYSbXZ_cRICy0J2Qe4sdzS0Nmmx_dDRr0Juwv1y97OZvaXPTw9aapWFYJqSCf3zkLWns01E1NscI"/>
+<img class="w-full h-full object-cover" data-alt="Solid blue gradient background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCddA5WqGHV68TMjzHn39QOfy6t7mAFKl7AMQUYeBHgVjeCF9RX4n-KB4gSeENip7eP97DsT4vcpWOHPWmjLEsrqjQS0F0ObdS9hhHI3DHYrW5YZAwDGGM66zUhAm6gDGITixtQ20Vbozim0C9ug5vogkUlrDKd_ylkSNre7ItD6-ddk-QtNaaXnex8Xyb4lKjhx-ppyJMzcwCbOUjJ3xXlAdWgeC6SoVcQIktr2neCBiVgPjlcc8haYJjyf2auWxfhkoWazgal3qM"/>
+<img class="w-full h-full object-cover" data-alt="Acoustic guitar in soft light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOaQvvIWBggjC76PyDwgIqQsXFn1rE4_-JYLovX-MQxISE9G8GU9_tHQIgxYaQ1Vl7W2Uylfxx8sZBLG5lCsp6tVhULmlRPxk0wTuWsPwftn4AsU74Ca1pH08wZJSYgZhrik5xBWd2S0oDYI72nPdyoON7EEcteFAEZu_dsZo0bn90vQldOi_FsfcybvdTNcoNLc8f6NqEODsNvszMV2umiXzcaMlsKR3E5q30j8OmX1fgLTbugEJXmCejOhc55m6C0cYNZIl2zn8"/>
+<img class="w-full h-full object-cover" data-alt="Vinyl record spinning close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyB7g32Ol0OjDDCVhfkChj7YNgC9mrQTtDDNoPfYchfeJghGVzoQxhuJWb44gwX-Y-zwGSnw0wSIXO809I0x9AOfRzUVZFsBVbEUmeunvT90L6y-vv298AqaTfTOFrfOFkKB4xBdnwLSB7Mcmut-AI5wvC8RyYgKV-AtteTjsfuiJoTpahAvnXDhPh1lO_ACsE2Sxu01PDiazfItoYNFZ_WnxkHTiEa8cCAc3LoKqiBsdNsG0KP5b1AWOR2cG8q81H60uYaaQ_XKU"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div>
+<h4 class="font-medium text-on-surface truncate">Summer Archives</h4>
+<p class="text-[10px] font-['Space_Mono'] text-on-surface-variant uppercase tracking-wider">Playlist • 256 Songs</p>
+</div>
+</div>
+<!-- Create New Placeholder -->
+<div class="flex flex-col gap-3 group">
+<div class="relative aspect-square rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/20 flex flex-col items-center justify-center group-hover:bg-surface-container transition-colors">
+<div class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary mb-2 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="add">add</span>
+</div>
+<p class="text-xs font-['Space_Mono'] uppercase tracking-widest text-secondary/70">New Playlist</p>
+</div>
+<div>
+<h4 class="font-medium text-on-surface truncate">Start Something</h4>
+<p class="text-[10px] font-['Space_Mono'] text-on-surface-variant uppercase tracking-wider">Empty Collection</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Recently Played Section - Horizontal -->
+<section class="mb-12">
+<h3 class="font-headline text-xl font-bold tracking-tight mb-6">Recent Additions</h3>
+<div class="flex gap-4 overflow-x-auto -mx-6 px-6 no-scrollbar">
+<div class="flex-shrink-0 w-32">
+<div class="aspect-square rounded-xl overflow-hidden mb-2">
+<img class="w-full h-full object-cover" data-alt="Modern pop album cover art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0yQEGYeT_k1kEvp9FevqEO1tgMagF3W2cxd8s5euExJ0iAHawLHA97pjM4PgeAz0qFBkN1T258o4Sv7V4HQ-GP6_5jFjJ2R-82MdCczd6bja8YWH7cgfSQ6RYLfZLxmEtlHXAqBeoxPD-E9zGf8Be7yxMa0Aa4xqC_WQYxOYTaYcFA_vm-y8WLSweRM7GcNs7X80WJ3VygRcO16henc15Qa0IloC3NFuWckbMUTvP12te6maMLbpP7TtH7NTedA1DMSusXCJH1CQ"/>
+</div>
+<p class="text-sm font-medium truncate">Nebula Dreams</p>
+<p class="text-[10px] text-on-surface-variant truncate">The Void</p>
+</div>
+<div class="flex-shrink-0 w-32">
+<div class="aspect-square rounded-xl overflow-hidden mb-2">
+<img class="w-full h-full object-cover" data-alt="Cinematic mood album cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzgU38ee1RlV46ekZd3sGY_oNQe8P9_WrmBzGAYmTdU0ex60AXPK9uAekR0e5YB3ubB_h5u3x6hzhPpON8yXbZePm9JkHz3o2YCzlOayoj-kHl-Vgt9avVLCdy5cg2lGDxv8dBjwANvXd8tmfqLzW4InFDLe_lMwxnrlUzF2p-cuX98ZZAOkVwry1kdyuwCrL76-3eOCQow-F2VQstgFWgewDboEVdA529G90RtdTdR9AQBtTAYolgvXsCebzWfD8iJlnIAY5u2gU"/>
+</div>
+<p class="text-sm font-medium truncate">Echoes in Rain</p>
+<p class="text-[10px] text-on-surface-variant truncate">Sora</p>
+</div>
+<div class="flex-shrink-0 w-32">
+<div class="aspect-square rounded-xl overflow-hidden mb-2">
+<img class="w-full h-full object-cover" data-alt="Jazz club aesthetic cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3bYe60kYSiIeu3au-UqXCOcG__CeQBJc0KY9Wv1L73Ymlm-n7EQRzS2CMLspct_XCBhE9NtzkOQtjE1QSIcq3SptPJyOMwAeh_VsFtK_PZ-DmRF1L7EC3tYgtx4NVCiebSL6oMGhE8OuD5vGJcsw_VEf-Wyk07Sj5tINLXaRJ9T_r90JL5iEpX-whwKNLlaG_R4t0BRRKExlba_L6aRXMpUwnFZma2aV4JEpwKOur4Q5auo-fbNol2AHrmBugr8dsVrkULJexZUw"/>
+</div>
+<p class="text-sm font-medium truncate">Midnight Jazz</p>
+<p class="text-[10px] text-on-surface-variant truncate">Blue Note</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Now Playing Mini-Player (Contextual addition based on design system) -->
+<div class="fixed bottom-24 left-4 right-4 h-16 bg-neutral-900/60 backdrop-blur-2xl rounded-xl z-50 flex items-center px-3 gap-3 shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Now playing album thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABw2yOXFTgipVNn1A6c7unEUyNILI3ji9HuOshLs9PH9IgsYxkWXFMdV_jXDAsEfu4qEYJM9cFE96dQxgZ5_i5SHQ1pSuHNEP_u87t_zzCmSi7DfI8ANThm9oNUYhUQiqqIObWikJBalMB_Du1qfjtixeVzJl6tBcYGtxiSW9RPq0M24KYrVPuT2Dq51DcsJEWWMFVCFLUhMzD1FZrdkjoWHDXj8iZ45U5pWErRBOy8Si4xlkMGVN8GOP8FD1LDS_QKjRaR2Wc8NY"/>
+</div>
+<div class="flex-1 min-w-0">
+<h5 class="text-xs font-bold text-white truncate">Electric Serenity</h5>
+<p class="text-[10px] text-primary tracking-wide font-['Space_Mono'] truncate">Digital Nomad</p>
+</div>
+<div class="flex items-center gap-4 text-white pr-2">
+<span class="material-symbols-outlined text-2xl" data-icon="devices">devices</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<!-- Progress Bar Overlay -->
+<div class="absolute bottom-0 left-0 h-0.5 bg-primary/30 w-full rounded-b-xl overflow-hidden">
+<div class="h-full bg-primary w-[65%]"></div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-neutral-900/60 backdrop-blur-2xl rounded-t-3xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<div class="flex flex-col items-center justify-center text-neutral-500 hover:text-purple-300 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-neutral-500 hover:text-purple-300 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-medium">Search</span>
+</div>
+<!-- ACTIVE TAB: Library -->
+<div class="flex flex-col items-center justify-center text-emerald-400 bg-emerald-400/10 rounded-xl px-4 py-1 active:scale-90 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+<span class="material-symbols-outlined" data-icon="library_music" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-medium">Library</span>
+</div>
+<div class="flex flex-col items-center justify-center text-neutral-500 hover:text-purple-300 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-medium">Profile</span>
+</div>
+</nav>
+</body></html>

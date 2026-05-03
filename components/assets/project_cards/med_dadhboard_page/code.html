@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedFlow AI | Precision Architect Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed": "#002113",
+              "inverse-on-surface": "#f0f1f3",
+              "surface-tint": "#3755c3",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-bright": "#f8f9fb",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#e1e2e4",
+              "inverse-primary": "#b8c4ff",
+              "on-tertiary-container": "#3fd298",
+              "secondary-fixed": "#d3e4fe",
+              "secondary": "#505f76",
+              "tertiary-fixed": "#6ffbbe",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#4edea3",
+              "surface-variant": "#e1e2e4",
+              "on-primary-fixed": "#001453",
+              "inverse-surface": "#2e3132",
+              "tertiary-container": "#00563a",
+              "surface-dim": "#d9dadc",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#54647a",
+              "primary-fixed-dim": "#b8c4ff",
+              "secondary-container": "#d0e1fb",
+              "background": "#f8f9fb",
+              "surface": "#f8f9fb",
+              "surface-container": "#edeef0",
+              "primary-fixed": "#dde1ff",
+              "primary": "#00288e",
+              "on-surface": "#191c1e",
+              "tertiary": "#003d27",
+              "surface-container-high": "#e7e8ea",
+              "outline-variant": "#c4c5d5",
+              "on-surface-variant": "#444653",
+              "outline": "#757684",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#38485d",
+              "on-primary-container": "#a8b8ff",
+              "on-background": "#191c1e",
+              "primary-container": "#1e40af",
+              "on-secondary-fixed": "#0b1c30",
+              "surface-container-low": "#f3f4f6",
+              "on-tertiary-fixed-variant": "#005236",
+              "secondary-fixed-dim": "#b7c8e1",
+              "on-primary-fixed-variant": "#173bab"
+            },
+            fontFamily: {
+              "headline": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+      .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(196, 197, 213, 0.15); }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #e1e2e4; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col px-6 pb-4 bg-slate-50 border-r border-slate-200">
+<div class="flex h-16 shrink-0 items-center gap-x-3 mt-4">
+<div class="h-10 w-10 flex items-center justify-center rounded-xl bg-primary text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fluid_med</span>
+</div>
+<div>
+<h1 class="text-lg font-black tracking-tighter text-blue-900">MedFlow AI</h1>
+<p class="text-[10px] font-medium tracking-tight text-slate-500 uppercase">Precision Architect</p>
+</div>
+</div>
+<nav class="mt-8 flex flex-1 flex-col gap-y-1">
+<a class="flex items-center gap-x-3 rounded-md bg-white p-2 text-sm font-semibold leading-6 text-blue-900 shadow-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+                Patients
+            </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Appointments
+            </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">biotech</span>
+                Lab
+            </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+                Reports
+            </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home_health</span>
+                Home Collection
+            </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Billing
+            </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">robot_2</span>
+                Automation
+            </a>
+<div class="mt-auto pt-4 border-t border-slate-200">
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-slate-600 hover:text-blue-900 hover:bg-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-error">logout</span>
+                    Log Out
+                </a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pl-64 min-h-screen">
+<!-- Top Bar Header -->
+<header class="sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between gap-x-4 bg-white/80 backdrop-blur-md px-8 shadow-sm">
+<div class="flex flex-col">
+<h2 class="text-xl font-bold text-slate-900 leading-tight">Good morning, Dr. Arjun 👋</h2>
+<span class="text-xs font-medium text-slate-500">Wednesday, 24 May 2024</span>
+</div>
+<div class="flex items-center gap-x-6">
+<!-- Date Range Picker -->
+<div class="flex items-center bg-surface-container-low rounded-lg p-1">
+<button class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white shadow-sm text-primary">Today</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-primary transition-colors">Last 7</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-primary transition-colors">Last 30</button>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-primary transition-colors">This Month</button>
+<div class="h-4 w-px bg-slate-300 mx-2"></div>
+<button class="px-3 py-1.5 text-xs font-medium text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                        Custom
+                    </button>
+</div>
+<div class="flex items-center gap-4 border-l border-slate-200 pl-6">
+<button class="relative text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-error ring-2 ring-white"></span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<img alt="Dr. Arjun Profile" class="h-8 w-8 rounded-full object-cover ring-2 ring-primary/10" data-alt="professional headshot of a male doctor in his 40s wearing a white lab coat and stethoscope with a soft clinical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsN-1eCMO04ckmjy33PsEZ_pEsnzy3q7E1aBqkDQxUai9tMnKcwAMYMZM39Hjg9RlQSq01_dRHNSSstatnXE4LhArUiluiobzd92e6bRkj9YzAr8-cNBcUEeIrS5lIlupBkRSdP49XxSU05eyfGGEihEU7pt4GOjc-10M39lmyrRUdxXc_3hR7S9KZQXNNgVwnNVXTC7cnWdkmqZoShOVeFKQcP0UdVfIymPbMIUKMZO58y04iqqtzz3hzVXXIJSkjhjsUYN1oD7Q"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content Grid -->
+<div class="p-8 space-y-8">
+<!-- Row 1: KPI Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<!-- KPI 1 -->
+<div class="bg-white p-4 rounded-xl border-l-4 border-[#1E40AF] shadow-sm hover:translate-y-[-2px] transition-transform duration-200">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Total Revenue ₹</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 tabular-nums">₹ 42.8L</h3>
+<span class="text-xs font-bold text-tertiary-container flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                            12.5%
+                        </span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-white p-4 rounded-xl border-l-4 border-[#10B981] shadow-sm hover:translate-y-[-2px] transition-transform duration-200">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">New Patients</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 tabular-nums">1,284</h3>
+<span class="text-xs font-bold text-tertiary-container flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                            8.2%
+                        </span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-white p-4 rounded-xl border-l-4 border-[#3B82F6] shadow-sm hover:translate-y-[-2px] transition-transform duration-200">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Total Appointments</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 tabular-nums">3,490</h3>
+<span class="text-xs font-bold text-error flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_downward</span>
+                            1.2%
+                        </span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-white p-4 rounded-xl border-l-4 border-[#F59E0B] shadow-sm hover:translate-y-[-2px] transition-transform duration-200">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Completion Rate</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 tabular-nums">94.2%</h3>
+<span class="text-xs font-bold text-tertiary-container flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                            2.1%
+                        </span>
+</div>
+</div>
+<!-- KPI 5 -->
+<div class="bg-white p-4 rounded-xl border-l-4 border-[#8B5CF6] shadow-sm hover:translate-y-[-2px] transition-transform duration-200">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Avg NPS Score</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 tabular-nums">9.4/10</h3>
+<span class="text-xs font-bold text-tertiary-container flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                            0.5%
+                        </span>
+</div>
+</div>
+<!-- KPI 6 -->
+<div class="bg-white p-4 rounded-xl border-l-4 border-[#DC2626] shadow-sm hover:translate-y-[-2px] transition-transform duration-200">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">TAT Breach Rate</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold text-slate-900 tabular-nums">1.8%</h3>
+<span class="text-xs font-bold text-tertiary-container flex items-center">
+<span class="material-symbols-outlined text-sm">arrow_downward</span>
+                            0.4%
+                        </span>
+</div>
+</div>
+</section>
+<!-- Row 2: Charts Area -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+<!-- Revenue Trend Line Chart (60%) -->
+<div class="lg:col-span-3 bg-white p-6 rounded-2xl shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="text-sm font-bold text-slate-900">Revenue Trend</h4>
+<p class="text-xs text-slate-500">Net revenue growth across departments</p>
+</div>
+<div class="flex bg-slate-100 rounded-lg p-1">
+<button class="px-3 py-1 text-[10px] font-bold rounded-md bg-white shadow-sm text-primary">All</button>
+<button class="px-3 py-1 text-[10px] font-bold text-slate-500 hover:text-primary">OPD</button>
+<button class="px-3 py-1 text-[10px] font-bold text-slate-500 hover:text-primary">Lab</button>
+<button class="px-3 py-1 text-[10px] font-bold text-slate-500 hover:text-primary">Home</button>
+</div>
+</div>
+<!-- Chart Placeholder -->
+<div class="relative h-[240px] w-full flex items-end gap-1 px-4">
+<div class="absolute inset-0 bg-gradient-to-t from-blue-50/50 to-transparent rounded-lg"></div>
+<!-- Mock data visualization -->
+<svg class="absolute bottom-0 left-0 w-full h-[180px]" preserveaspectratio="none">
+<path d="M0,180 Q100,120 200,150 T400,80 T600,100 T800,40 L800,180 L0,180 Z" fill="#DBEAFE" fill-opacity="0.4"></path>
+<path d="M0,180 Q100,120 200,150 T400,80 T600,100 T800,40" fill="none" stroke="#00288e" stroke-width="3"></path>
+</svg>
+<div class="z-10 w-full flex justify-between text-[10px] font-medium text-slate-400 mt-4 absolute bottom-[-24px]">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+</div>
+</div>
+</div>
+<!-- Appointment Status Donut Chart (40%) -->
+<div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm">
+<h4 class="text-sm font-bold text-slate-900 mb-8">Appointment Status</h4>
+<div class="flex items-center justify-center relative h-[200px]">
+<!-- Circular Donut Mockup -->
+<div class="w-40 h-40 rounded-full border-[12px] border-slate-100 relative">
+<div class="absolute inset-[-12px] rounded-full border-[12px] border-tertiary-fixed-dim" style="clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 40%)"></div>
+<div class="absolute inset-[-12px] rounded-full border-[12px] border-error" style="clip-path: polygon(50% 50%, 100% 40%, 100% 100%, 80% 100%)"></div>
+<div class="flex flex-col items-center justify-center h-full">
+<span class="text-2xl font-bold text-slate-900">3,490</span>
+<span class="text-[10px] text-slate-500 uppercase font-bold">Total</span>
+</div>
+</div>
+</div>
+<div class="mt-6 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></div>
+<span class="text-xs font-medium text-slate-600">Completed</span>
+</div>
+<span class="text-xs font-bold text-slate-900">2,840</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-[#64748B]"></div>
+<span class="text-xs font-medium text-slate-600">Cancelled</span>
+</div>
+<span class="text-xs font-bold text-slate-900">425</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-[#DC2626]"></div>
+<span class="text-xs font-medium text-slate-600">No-Show</span>
+</div>
+<span class="text-xs font-bold text-slate-900">225</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Row 3: Detail Summaries -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Summary 1: Top Doctors -->
+<div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between">
+<h4 class="text-sm font-bold text-slate-900">Top 3 Doctors</h4>
+<span class="text-[10px] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded uppercase">By Revenue</span>
+</div>
+<div class="p-4 space-y-4">
+<div class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer">
+<img alt="Dr. Shalini Ayyar" class="h-10 w-10 rounded-full object-cover" data-alt="professional portrait of an indian female doctor wearing a modern medical scrub and spectacles smiling warmly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8XJyWvzQJf3LgmRXduYxjdPnU_aOXKJdYtrs_hr39rdDZ6OpKAsG8C6vEJjrak4xDH46844p6EOwdlF6MbKeZQZQFd2wuT6mPsWkxmJKa7Gx86qwdmcYUE-YFNtEwOHtmNQnGxGdWwrXbFijRaOK_a8MXQpKcbEn7RYjd9gSLbNO5G1ToNuM6XW5A0H2YMYQ6i2vtIN7ycqmrTTCMqnaiRDKX5cM1nAwJwmgJZammEfsCzQFBjDFE_wUHabfNuT7Buk7Y4ATKxa8"/>
+<div class="flex-1">
+<p class="text-xs font-bold text-slate-900">Dr. Shalini Ayyar</p>
+<p class="text-[10px] text-slate-500">420 Appointments</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-blue-900">₹12.4L</p>
+<div class="h-1 w-16 bg-slate-100 rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer">
+<img alt="Dr. Rajesh Khanna" class="h-10 w-10 rounded-full object-cover" data-alt="close up of an indian male doctor with grey hair and beard looking professional and authoritative in clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpZBds-MZwjNzwFQmx6kwpqGFhPRfSv2s1J5WeGDKBlzZkJurYB6oSqqCeDyftMSOSJVYUDiMY1YFa116CAixKELJnu_Y36OMXK-oPNmfNyk7O_BJEe17p2ioFCzxJcu7LWyqPnTJEgFhBR69oDHz-TTwdCqZMjoj5oUpqk9Xo92v2WpoeoCXL8X7ga1JpyNG7ASviPC-VI4kvsoOutDgfWFKHkNINRWhjadSizDHq_6MXAUPHh_AvlugKwobJaGAdTH4qt7WEgF4"/>
+<div class="flex-1">
+<p class="text-xs font-bold text-slate-900">Dr. Rajesh Khanna</p>
+<p class="text-[10px] text-slate-500">385 Appointments</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-blue-900">₹10.8L</p>
+<div class="h-1 w-16 bg-slate-100 rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-primary w-[72%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer">
+<img alt="Dr. Meera Menon" class="h-10 w-10 rounded-full object-cover" data-alt="headshot of young indian female healthcare professional in a clean bright hospital corridor background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABKps_gibJOpihY2xBrttRD6xaU-0AVZkQU-Qs55bjrOmsmqE_iz5O1wsloOQWXt6NHMnygn0ZayeDvhMECPMJwkPkzQb_45_N_qxjyZDn8BBpMa2itoyNL4l37Byjv0nzUX_RBvlBa7ZbMjluZJd9GXYpIH_5fHAJM-cx9sOvRzwpOOkRPrPchn5SZsoQElpikXOQtps4p7dM78ZIE8LR5jpBGDu6-wpfLsZMI1iGP9aSEmRUk2Q-yYAR-dMyIU858y6wiEyKB6k"/>
+<div class="flex-1">
+<p class="text-xs font-bold text-slate-900">Dr. Meera Menon</p>
+<p class="text-[10px] text-slate-500">510 Appointments</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-blue-900">₹9.2L</p>
+<div class="h-1 w-16 bg-slate-100 rounded-full mt-1 overflow-hidden">
+<div class="h-full bg-primary w-[60%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary 2: Pending Actions -->
+<div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+<div class="p-5 border-b border-slate-100 flex items-center justify-between">
+<h4 class="text-sm font-bold text-slate-900">Pending Actions</h4>
+<span class="flex h-2 w-2 rounded-full bg-error animate-pulse"></span>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 text-xl">home_max</span>
+<span class="text-xs font-medium text-slate-700">Unassigned home collections</span>
+</div>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">12</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-error-container/20 border border-error/10 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-xl">warning</span>
+<span class="text-xs font-bold text-error">Unresolved critical alerts</span>
+</div>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-error text-white">4</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500 text-xl">lab_profile</span>
+<span class="text-xs font-medium text-slate-700">Reports pending delivery</span>
+</div>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">85</span>
+</div>
+</div>
+<button class="w-full py-3 text-[10px] font-bold text-primary uppercase tracking-widest hover:bg-slate-50 transition-colors border-t border-slate-100">
+                        View Action Center
+                    </button>
+</div>
+<!-- Summary 3: Automation Health -->
+<div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+<div class="p-5 border-b border-slate-100">
+<h4 class="text-sm font-bold text-slate-900">Automation Health</h4>
+</div>
+<div class="p-5 space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-xs font-medium text-slate-600">WhatsApp Delivery</span>
+<span class="text-xs font-bold text-tertiary-container">98%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-[#10B981] w-[98%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-xs font-medium text-slate-600">Bot Containment</span>
+<span class="text-xs font-bold text-[#F59E0B]">72%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-[#F59E0B] w-[72%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-xs font-medium text-slate-600">Workflow Success</span>
+<span class="text-xs font-bold text-tertiary-container">94%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-[#10B981] w-[94%]"></div>
+</div>
+</div>
+<div class="pt-4 flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center ring-2 ring-white">
+<span class="material-symbols-outlined text-white text-sm">robot_2</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-tertiary-container flex items-center justify-center ring-2 ring-white">
+<span class="material-symbols-outlined text-white text-sm">bolt</span>
+</div>
+</div>
+<p class="text-[10px] text-slate-500 italic">2.4k automation triggers today</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Subtle Footer -->
+<footer class="px-8 pb-8 pt-4">
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">security</span>
+<p class="text-[10px] font-medium text-slate-500">HIPAA Compliant Data Layer • AES-256 Encryption Active</p>
+</div>
+<div class="flex items-center gap-6">
+<p class="text-[10px] font-medium text-slate-400 italic">Last synced: 02:30 PM IST</p>
+<button class="bg-primary hover:bg-primary-container text-white px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New Entry
+                    </button>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

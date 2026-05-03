@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search - The Sonic Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error": "#ffb4ab",
+              "surface-container-lowest": "#0e0e0e",
+              "outline": "#869585",
+              "error-container": "#93000a",
+              "tertiary-fixed": "#ffdad9",
+              "on-surface-variant": "#bccbb9",
+              "on-primary-container": "#004118",
+              "surface-tint": "#53e076",
+              "surface-dim": "#131313",
+              "tertiary-fixed-dim": "#ffb3b3",
+              "primary-fixed": "#72fe8f",
+              "secondary-fixed": "#f0dbff",
+              "on-error": "#690005",
+              "on-tertiary-fixed-variant": "#881d28",
+              "surface-container-low": "#1c1b1b",
+              "secondary-fixed-dim": "#ddb7ff",
+              "on-primary-fixed": "#002108",
+              "outline-variant": "#3d4a3d",
+              "on-secondary": "#490080",
+              "on-secondary-container": "#d6a9ff",
+              "primary-container": "#1db954",
+              "on-primary-fixed-variant": "#005320",
+              "primary": "#53e076",
+              "secondary": "#ddb7ff",
+              "on-primary": "#003914",
+              "on-tertiary": "#680114",
+              "on-error-container": "#ffdad6",
+              "surface-container": "#201f1f",
+              "surface": "#131313",
+              "on-surface": "#e5e2e1",
+              "surface-container-highest": "#353534",
+              "tertiary-container": "#ff767b",
+              "inverse-primary": "#006e2d",
+              "on-secondary-fixed": "#2c0051",
+              "primary-fixed-dim": "#53e076",
+              "secondary-container": "#6f00be",
+              "on-tertiary-fixed": "#400009",
+              "inverse-surface": "#e5e2e1",
+              "on-background": "#e5e2e1",
+              "on-tertiary-container": "#730a1b",
+              "on-secondary-fixed-variant": "#6900b3",
+              "inverse-on-surface": "#313030",
+              "surface-bright": "#393939",
+              "background": "#131313",
+              "surface-variant": "#353534",
+              "surface-container-high": "#2a2a2a",
+              "tertiary": "#ffb3b3"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(53, 53, 52, 0.6);
+        backdrop-filter: blur(32px);
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body custom-scrollbar pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full">
+<div class="text-xl font-mono text-emerald-400 uppercase tracking-widest">
+            The Sonic Gallery
+        </div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-neutral-400 hover:text-emerald-300 transition-colors duration-300 cursor-pointer" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile photo" data-alt="Close up of a professional male user portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBBi_bL70FcDH1LR2OuLmkzsugHNy96pv1gm5Is5fNEY73GK53NpN-VMcSMQ9cK1YQam27_3wJAn8DQHx6ffOcsiOgRRv0_oVKN54SxCYWxw8PGYL-7Ls_RLFwpu0Q-VQ1HkJuT4DqQoabTnsGhxgML3ZeDQKBm1EQZK-3TepfNWGpUzin7Pd5N1WQ5HKz-D82G_yhmNY-mEl_EsvsPRkHhXV9trAZy1B0UFMLRuNaAN0MKlBgT39-ZiA0Gm8D9c1rt-tsk-O6urc"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="mt-16 px-6 pt-6">
+<!-- Search Bar Section -->
+<section class="mb-10">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full h-14 bg-[#1e1e1e] border-none rounded-xl pl-12 pr-4 text-on-surface placeholder:text-neutral-500 focus:ring-1 focus:ring-primary/30 transition-all font-body text-sm" placeholder="Artists, songs, or podcasts" type="text"/>
+</div>
+</section>
+<!-- Recent Searches -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-4">
+<h2 class="font-headline font-bold text-lg tracking-tight text-neutral-100 uppercase text-xs tracking-[0.2em] opacity-50">Recent Searches</h2>
+<button class="text-[10px] font-bold text-primary tracking-widest uppercase">Clear All</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-4 p-2 hover:bg-surface-container-low rounded-xl transition-colors group cursor-pointer">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0">
+<img alt="Artist cover" data-alt="Vibrant abstract synthwave neon geometric shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiO0y0Tf-0PU0si80O2ttBikldnL0xRoXY7dkEHTSFtdqQdb00wqI_oD8gtUNJuXhnhXHz6lyvs5rFjKOlv7OnXtzXuSKOv5jJw3tA1_QvXm91l4nJRHz0EnEs2l3Ta4ZbeJgbR73UrJV5Fs4BQUk9ylxvBpjZftHH__aBeWk9DCP8FFqHuLU1BWGGVquX9NtjXJLPCWM9-cw5YBRFfhP5TbP1ydj7Z2pnwYCMLeA_zs7kOgLefjYUhbgoWnepR702wgKM6zW0f1s"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium text-on-surface">Hyper-Pop Essentials</p>
+<p class="text-[11px] text-neutral-500 uppercase tracking-tighter">Playlist</p>
+</div>
+<span class="material-symbols-outlined text-neutral-600 text-sm" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-4 p-2 hover:bg-surface-container-low rounded-xl transition-colors group cursor-pointer">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0">
+<img alt="Artist avatar" data-alt="Close up cinematic shot of a soul singer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHET1ocR3a2YHR7QKy5gUgSlAH5UbFfLpbxDzRqahgCkW4yI4TwqXLGVPdkCT4k-b6REXBjhaxrCtZI7g1WxbTAiazo4kOVC6d1O5wrkgPJu4YiHy_pq_pJyC8qasQDQFk8soYnlhc4b7XUvVTD-D0xwPKuTH7K-iKnSNgdLyrvKKS0e20mQ0AZkpJuZ80J1_lU7LT7-5dxRCZRSTJwo3jgBfUBNDGg-QxGjJQzjp0x0wQXQfnvD_JzND4tRsd960OnVXsQklMxUw"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium text-on-surface">The Velvet Underground</p>
+<p class="text-[11px] text-neutral-500 uppercase tracking-tighter">Artist</p>
+</div>
+<span class="material-symbols-outlined text-neutral-600 text-sm" data-icon="close">close</span>
+</div>
+</div>
+</section>
+<!-- Browse Categories Bento Grid -->
+<section>
+<h2 class="font-headline font-bold text-2xl tracking-tight text-neutral-100 mb-6">Browse Categories</h2>
+<div class="grid grid-cols-2 gap-4">
+<!-- Large Featured Category -->
+<div class="col-span-2 relative h-44 rounded-2xl overflow-hidden group cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-90 group-hover:scale-110 transition-transform duration-500"></div>
+<img alt="Pop genre" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40" data-alt="Concert crowd with laser lights background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtMdadGYdqqEjqt1cxDP-ljWYRNgmARm71IOrJ-2dNFC7CRaXtJzQG0gwqg3ncQnQIMCpPrScruBvZ8xxOAH0g8MImp816k4KWknJr2OU-w0JHjE7liZIDxxmQmzCz_I9iXsls3ssDI_J51jyNp8fslk_o_FoV7Crr_Q0WPCplKZPsW6sVPmimNUJP1hXN6v0LL8jQrHxWuhqkBzqAjB5qQtB3I88I9jCB2eVKBI8HCDGWdVhzr9R6qWh-pg5YY75lS7tSiH8mixM"/>
+<div class="absolute bottom-4 left-4">
+<span class="font-headline font-bold text-3xl text-on-primary-container tracking-tighter">Pop</span>
+</div>
+</div>
+<!-- Secondary Category -->
+<div class="relative h-36 rounded-2xl overflow-hidden group cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary to-secondary-container opacity-90 group-hover:scale-110 transition-transform duration-500"></div>
+<img alt="Rock genre" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40" data-alt="Electric guitar on stage with smoke" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzs9sRJeYXIaCenaS-PKNUtHml091X5yP7yKkVuNtGlSWSqIUpw33zBig2sJY5bxNOcXqCabyTYJpMSQCIeKmM0xCyeKnT9NfSAGkUPLHDGxbRXC7pH9Spgb2kIj3iE6K8Z_O94Mgcfz-DxekopIadFZev1jQoAX4YfLNZ5MzrneI6nuKONPlj0bhIXaEvNIoi5h8nevG_xmF2S8ugU58zg1uBKl_f7spR8vWucrFWemhvkudVF_FgxOfLeCrq31Q23VJYXc9xFBo"/>
+<div class="absolute top-4 left-4">
+<span class="font-headline font-bold text-xl text-on-secondary-container tracking-tighter">Rock</span>
+</div>
+</div>
+<!-- Another Secondary Category -->
+<div class="relative h-36 rounded-2xl overflow-hidden group cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary-container to-on-tertiary-container opacity-90 group-hover:scale-110 transition-transform duration-500"></div>
+<img alt="Jazz genre" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40" data-alt="Golden saxophone in a dark jazz club" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFy-rXm3tlsuMArjAqVLOIr1iZNFYQZ6CMEPvvPXo7KOzN-XAALLP3rdsOlSrA-1Xx5bkoRkkSPD4pZGsyI6usQs4g2G6h43j1skjAQJ7EqEfKfMLazs7dr6TorSoEUwT7gitZsXRHjZD2JmFF7eBzrzgtGolSOUBd86WvtrIqRcGJgmTRgvLOVOOT_Mxvt2zBSEP-VPYX-ppE8GCqx23y6KJhn4au9T60a1cJ7RjuRR0CsLeEvGTt3pJ7GZ_3x_Von_8bw50H28o"/>
+<div class="absolute top-4 left-4">
+<span class="font-headline font-bold text-xl text-on-tertiary-container tracking-tighter">Jazz</span>
+</div>
+</div>
+<!-- Small Grid Items -->
+<div class="relative h-28 rounded-2xl overflow-hidden bg-surface-container group cursor-pointer">
+<div class="absolute inset-0 bg-[#e91e63] opacity-60"></div>
+<div class="absolute inset-0 flex items-center justify-center p-4">
+<span class="font-headline font-bold text-lg text-white tracking-tighter text-center">Hip-Hop</span>
+</div>
+</div>
+<div class="relative h-28 rounded-2xl overflow-hidden bg-surface-container group cursor-pointer">
+<div class="absolute inset-0 bg-[#673ab7] opacity-60"></div>
+<div class="absolute inset-0 flex items-center justify-center p-4">
+<span class="font-headline font-bold text-lg text-white tracking-tighter text-center">Electronic</span>
+</div>
+</div>
+<div class="relative h-28 rounded-2xl overflow-hidden bg-surface-container group cursor-pointer">
+<div class="absolute inset-0 bg-[#ff9800] opacity-60"></div>
+<div class="absolute inset-0 flex items-center justify-center p-4">
+<span class="font-headline font-bold text-lg text-white tracking-tighter text-center">Soul</span>
+</div>
+</div>
+<div class="relative h-28 rounded-2xl overflow-hidden bg-surface-container group cursor-pointer">
+<div class="absolute inset-0 bg-[#2196f3] opacity-60"></div>
+<div class="absolute inset-0 flex items-center justify-center p-4">
+<span class="font-headline font-bold text-lg text-white tracking-tighter text-center">Indie</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Now Playing Mini Player (Glassmorphism Contextual Element) -->
+<div class="fixed bottom-24 left-4 right-4 h-16 glass-card rounded-xl border border-white/5 flex items-center px-4 gap-4 z-40">
+<div class="w-10 h-10 rounded-lg overflow-hidden shadow-2xl">
+<img alt="Current track" data-alt="Abstract oil painting with vibrant blue and green swirls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfFYLyCxg_g1LyOdk1nWzhlm3EmR_yB-oV9hfktq7btx3GrCW2RETeQ3nGqamF6h08M7zF8n9g5AH9pSLDsQ2Sw8ONJ68lAU2pQ4cI_Ti2l5gjoowycEOWpBOuGVaOYgrqPsldjbElbPz5qr5Vqh1y9z-bw1BLf8OjfC4fX0bpEDMkYwhp3NO9xOSSEhPt_RQ7Yb3aHuh5GGmdX_QBMCencmcs7yYNWPJ_hkCk09-YRVjzYvLm47HIvGa2ENC1zb4C75ETKX0sWrY"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Midnight City</p>
+<p class="text-[10px] text-neutral-400 uppercase tracking-widest truncate">M83</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-neutral-300" data-icon="cast">cast</span>
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<!-- Simple Progress Bar -->
+<div class="absolute bottom-0 left-0 h-[2px] bg-primary/30 w-full rounded-full">
+<div class="h-full bg-primary w-1/3 rounded-full"></div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-neutral-900/60 backdrop-blur-2xl flex justify-around items-center px-4 pb-6 pt-3 rounded-t-3xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<a class="flex flex-col items-center justify-center text-neutral-500 hover:text-purple-300 transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-emerald-400 bg-emerald-400/10 rounded-xl px-4 py-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-medium">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500 hover:text-purple-300 transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="library_music">library_music</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-medium">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500 hover:text-purple-300 transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-medium">Profile</span>
+</a>
+</nav>
+</body></html>
