@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { socialLinks } from "../data/portfolioData";
 
 const CONTACT_EMAIL = "avizenith.dev@gmail.com";
 const FORMSUBMIT_ACTION = `https://formsubmit.co/${encodeURIComponent(CONTACT_EMAIL)}`;
@@ -16,7 +17,7 @@ export default function ContactSection() {
     <section id="contact" className="section-shell grid gap-12 py-24 md:grid-cols-2">
       <div className="reveal">
         <span className="section-label">Contact</span>
-        <h2 className="mt-4 font-headline text-5xl font-bold tracking-[-0.05em] md:text-6xl">
+          <h2 className="mt-4 font-headline text-3xl font-bold tracking-[-0.05em] sm:text-5xl md:text-6xl">
           Have a Project in Mind?
         </h2>
         <p className="mt-6 max-w-xl text-lg leading-8 text-on-surface-variant">
@@ -30,15 +31,23 @@ export default function ContactSection() {
             </span>
             <span className="font-headline text-lg">{CONTACT_EMAIL}</span>
           </a>
-          <div className="flex gap-4" aria-hidden="true">
-            {["LinkedIn", "GitHub"].map((item) => (
-              <span
-                key={item}
-                className="glass cursor-default rounded-full px-5 py-3 font-label text-xs uppercase tracking-[0.18em] text-on-surface-variant opacity-80"
-              >
-                {item}
-              </span>
-            ))}
+          <div className="flex gap-4">
+            <a
+              href={socialLinks.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass rounded-full px-5 py-3 font-label text-xs uppercase tracking-[0.18em] text-on-surface-variant transition hover:border-primary-container/40 hover:text-primary-container"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={socialLinks.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass rounded-full px-5 py-3 font-label text-xs uppercase tracking-[0.18em] text-on-surface-variant transition hover:border-primary-container/40 hover:text-primary-container"
+            >
+              GitHub
+            </a>
           </div>
         </div>
       </div>
@@ -47,7 +56,7 @@ export default function ContactSection() {
         action={FORMSUBMIT_ACTION}
         method="POST"
         encType="multipart/form-data"
-        className="reveal glass space-y-5 rounded-xl p-6 md:p-10"
+        className="reveal glass space-y-5 rounded-xl p-5 sm:p-6 md:p-10"
       >
         {nextUrl ? <input type="hidden" name="_next" value={nextUrl} /> : null}
         <input type="hidden" name="_subject" value="Portfolio contact form" />
@@ -86,6 +95,18 @@ export default function ContactSection() {
             <option>n8n Automation</option>
             <option>AI Integration</option>
             <option>Mobile App</option>
+          </select>
+        </label>
+        <label className="block space-y-2">
+          <span className="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Timeline</span>
+          <select
+            name="timeline"
+            className="w-full rounded-lg border border-white/5 bg-surface-container-lowest p-4 text-on-surface-variant outline-none transition focus:border-primary-container focus:ring-2 focus:ring-primary-container/30"
+          >
+            <option>ASAP</option>
+            <option>Within 2 weeks</option>
+            <option>Within a month</option>
+            <option>Flexible</option>
           </select>
         </label>
         <label className="block space-y-2">

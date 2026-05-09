@@ -20,6 +20,12 @@ export const metadata: Metadata = {
     "Full-stack developer and automation expert crafting high-precision web, AI, and n8n experiences."
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover" as const
+};
+
 export default function RootLayout({
   children
 }: Readonly<{

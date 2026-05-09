@@ -8,11 +8,14 @@ import back3Bg from "./assets/back3.png";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import HeroSection from "./sections/HeroSection";
+// import StatsSection from "./sections/StatsSection"; // Stats strip — enable when ready
 import AboutSection from "./sections/AboutSection";
 import ServicesSection from "./sections/ServicesSection";
 import ProjectsSection from "./sections/ProjectsSection";
-import StackSection from "./sections/StackSection";
+// import TestimonialsSection from "./sections/TestimonialsSection"; // “What Clients Say” — enable when ready
 import ProcessSection from "./sections/ProcessSection";
+import AvailabilitySection from "./sections/AvailabilitySection";
+import StackSection from "./sections/StackSection";
 import ContactSection from "./sections/ContactSection";
 
 export default function Portfolio() {
@@ -107,11 +110,14 @@ export default function Portfolio() {
 
         {/* All other sections */}
         <div className="sections-wrapper relative z-10">
+          {/* <StatsSection /> */}
           <AboutSection />
           <ServicesSection />
-          <StackSection />
           <ProjectsSection />
+          {/* <TestimonialsSection /> */}
           <ProcessSection />
+          <AvailabilitySection />
+          <StackSection />
           <ContactSection />
         </div>
       </main>

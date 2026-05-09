@@ -9,7 +9,7 @@ function ProjectCard({ project, onClick }: { project: any, onClick: (project: an
   return (
     <div
       onClick={() => onClick(project)}
-      className="group relative flex h-[320px] w-[480px] shrink-0 cursor-pointer items-end overflow-hidden rounded-2xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-transform duration-500 hover:scale-[1.03] hover:border-cyan-400/30 hover:shadow-[0_0_40px_rgba(0,255,240,0.15)]"
+      className="group relative flex h-[min(20rem,52vw)] w-[min(100%,calc(100vw-2rem))] max-w-[22rem] shrink-0 cursor-pointer items-end overflow-hidden rounded-2xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-transform duration-500 hover:scale-[1.03] hover:border-cyan-400/30 hover:shadow-[0_0_40px_rgba(0,255,240,0.15)] sm:h-[280px] sm:max-w-[26rem] md:h-[320px] md:w-[480px] md:max-w-none"
     >
       {/* Full Card Background Image/Gradient */}
       <div className={`absolute inset-0 bg-slate-900`}>
@@ -25,7 +25,7 @@ function ProjectCard({ project, onClick }: { project: any, onClick: (project: an
       <div className="absolute inset-0 bg-gradient-to-t from-[#090c14] via-[#090c14]/40 to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
 
       {/* Content: Just the Title */}
-      <h3 className="relative z-10 w-full p-8 font-headline text-3xl font-bold tracking-wide text-white drop-shadow-lg transition-transform duration-500 group-hover:translate-x-2">
+      <h3 className="relative z-10 w-full p-5 font-headline text-xl font-bold tracking-wide text-white drop-shadow-lg transition-transform duration-500 group-hover:translate-x-2 sm:p-8 sm:text-3xl">
         {project.title}
       </h3>
     </div>
@@ -84,7 +84,7 @@ export default function ProjectsSection() {
       <section id="projects" className="section-shell overflow-hidden py-24">
         <div className="reveal mb-16 relative z-20">
           <span className="section-label">Featured Work</span>
-          <h2 className="mt-4 font-headline text-4xl font-bold tracking-[-0.04em] md:text-6xl">Selected Projects</h2>
+          <h2 className="mt-4 font-headline text-3xl font-bold tracking-[-0.04em] sm:text-4xl md:text-6xl">Selected Projects</h2>
         </div>
 
         <style dangerouslySetInnerHTML={{ __html: `

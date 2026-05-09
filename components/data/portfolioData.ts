@@ -1,34 +1,57 @@
+/** Replace paths with your real profiles when ready */
+export const socialLinks = {
+  instagram: "https://instagram.com/avizenith",
+  linkedin: "https://linkedin.com/in/avizenith",
+  github: "https://github.com/avizenith",
+} as const;
+
 export const services = [
   {
     icon: "</>",
     title: "Full-Stack Development",
     body: "Performance-focused web applications with clean architecture, fast interfaces, and SEO-ready foundations.",
-    action: "Explore Frameworks"
+    bullets: [
+      "SEO-optimised, sub-2s load time",
+      "CI/CD + deploy pipeline included",
+      "Auth, payments, CMS-ready",
+    ],
   },
   {
     icon: "AI",
     title: "AI Integrations",
     body: "LLM-powered features for content, research, data extraction, support flows, and intelligent internal tooling.",
-    action: "AI Solutions"
+    bullets: [
+      "RAG + vector search pipelines",
+      "Custom LLM fine-tuning",
+      "Structured output + guardrails",
+    ],
   },
   {
     icon: "AP",
     title: "Android Development",
     body: "Native-feeling mobile experiences that pair device capability with stable product logic and crisp UI systems.",
-    action: "View App Portfolio"
+    bullets: [
+      "Kotlin / Jetpack Compose",
+      "Firebase + offline-first architecture",
+      "Play Store submission included",
+    ],
   },
   {
     icon: "N8",
     title: "n8n Automation",
     body: "Custom workflows that connect business apps, qualify leads, sync records, and remove repetitive manual work.",
-    action: "Audit My Workflow"
-  }
+    bullets: [
+      "Avg 18 hrs/week saved per client",
+      "CRM, email, Slack, Sheets sync",
+      "Self-hosted or cloud deploy",
+    ],
+  },
 ];
 
 export const stats: [string, string][] = [
   ["50+", "Projects Built"],
   ["25+", "Tools Mastered"],
-  ["12+", "Freelance Services"]
+  ["12+", "Freelance Services"],
 ];
 
 export const projects = [
@@ -97,7 +120,7 @@ export const projects = [
     title: "YouTube Automations",
     type: "image",
     image: "/project_cards/n8n-workflows/youtube_automations.png",
-  }
+  },
 ];
 
 export const stack = [
@@ -110,7 +133,7 @@ export const stack = [
   "n8n",
   "Firebase",
   "GSAP",
-  "OpenAI"
+  "OpenAI",
 ];
 
 export const processSteps: [string, string, string][] = [
@@ -118,23 +141,23 @@ export const processSteps: [string, string, string][] = [
   ["02", "Architect", "Define the product shape, technical stack, data model, and automation map."],
   ["03", "Build", "Ship polished interfaces, backend logic, integrations, and feedback loops."],
   ["04", "Automate", "Connect tools, reduce handoffs, and remove repeatable manual effort."],
-  ["05", "Launch", "Deploy, test, monitor, and tune performance for production use."]
+  ["05", "Launch", "Deploy, test, monitor, and tune performance for production use."],
 ];
 
 export const testimonials = [
   {
     quote: "Avinash transformed how we handle patient data. The automation workflows alone saved us 20 hours a week.",
     name: "Dr. James Doe",
-    role: "Metropolitan Hospital Group"
+    role: "Metropolitan Hospital Group",
   },
   {
     quote: "The AI Lit Review tool is a game changer for our research lab. Fast, accurate, and incredibly easy to use.",
     name: "Maria Lopez",
-    role: "Neuro-AI Research Labs"
+    role: "Neuro-AI Research Labs",
   },
   {
     quote: "Technical precision is hard to find. Avinash delivered a rock-solid automation engine for our sales pipeline.",
     name: "Sam Hunter",
-    role: "SaaS Growth Partners"
-  }
+    role: "SaaS Growth Partners",
+  },
 ];

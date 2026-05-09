@@ -7,7 +7,7 @@ export default function ServicesSection() {
       <div className="section-shell">
         <div className="reveal mx-auto mb-14 max-w-2xl text-center">
           <span className="section-label">Services</span>
-          <h2 className="mt-4 font-headline text-4xl font-bold tracking-[-0.04em] md:text-5xl">Core Capabilities</h2>
+          <h2 className="mt-4 font-headline text-3xl font-bold tracking-[-0.04em] sm:text-4xl md:text-5xl">Core Capabilities</h2>
           <p className="mt-4 text-on-surface-variant">
             A modular stack for solving complex digital challenges across product and operations.
           </p>
@@ -19,6 +19,7 @@ export default function ServicesSection() {
                 title={service.title}
                 description={service.body}
                 icon={service.icon}
+                listItems={service.bullets}
               />
             </div>
           ))}

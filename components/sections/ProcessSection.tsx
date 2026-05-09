@@ -2,7 +2,7 @@ import { processSteps } from "../data/portfolioData";
 
 export default function ProcessSection() {
   return (
-    <section className="section-shell py-24">
+    <section id="process" className="section-shell py-24">
       <div className="reveal mb-16 text-center">
         <span className="section-label">How I Work</span>
         <h2 className="mt-4 font-headline text-4xl font-bold tracking-[-0.04em] md:text-5xl">

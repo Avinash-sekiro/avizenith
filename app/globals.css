@@ -40,6 +40,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: clamp(4.5rem, 12vw, 6rem);
 }
 
 body {
@@ -123,8 +124,22 @@ textarea {
 .section-shell {
   position: relative;
   z-index: 1;
-  width: min(100% - 2rem, 80rem);
+  width: min(100% - clamp(1rem, 5vw, 2rem), 80rem);
   margin-inline: auto;
+  padding-inline: max(0px, env(safe-area-inset-left)) max(0px, env(safe-area-inset-right));
+}
+
+/* Hero background: fill small screens; preserve art-directed desktop layout */
+.hero-backdrop {
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .hero-backdrop {
+    background-size: 100% auto;
+  }
 }
 
 .section-label {
